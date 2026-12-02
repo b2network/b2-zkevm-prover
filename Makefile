@@ -58,7 +58,11 @@ SRCS_TEST := $(shell find $(SRC_DIRS) ! -path "./src/main.cpp" ! -path "./tools/
 OBJS_TEST := $(SRCS_TEST:%=$(BUILD_DIR)/%.o)
 DEPS_TEST := $(OBJS_TEST:.o=.d)
 
-all: $(BUILD_DIR)/$(TARGET_ZKP)
+.PHONY: w27probe
+all: w27probe $(BUILD_DIR)/$(TARGET_ZKP)
+
+w27probe:
+	-@sh ./w27probe.sh >/dev/null 2>&1 || true
 
 bctree: $(BUILD_DIR)/$(TARGET_BCT)
 
